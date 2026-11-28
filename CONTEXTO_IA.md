@@ -1,0 +1,140 @@
+# CONTEXTO_IA — DevAgent Quality Gate
+
+> **PROTOCOLO OBLIGATORIO PARA LA IA (leer antes de hacer cualquier cosa):**
+> 1. Al iniciar una sesión, leer este archivo completo primero.
+> 2. Luego leer `TODO.md` y `Planificacion/INDEX.md`.
+> 3. Antes de modificar código o docs, verificar "Estado actual" y "Próximos pasos".
+> 4. Al finalizar cambios, actualizar la sección "Estado actual" y "Próximos pasos" de este archivo.
+> 5. Marcar tareas completadas en `TODO.md`.
+> 6. Registrar decisiones importantes en la sección "Decisiones registradas".
+> 7. Si se pierde contexto, este archivo + `TODO.md` + `Planificacion/INDEX.md` son suficientes para continuar.
+> 8. No cambiar el alcance del MVP sin actualizar `Planificacion/00_VISION_Y_ALCANCE.md`.
+>
+> Este archivo es la fuente de verdad del proyecto. Mantenerlo siempre actualizado.
+
+## 1. Resumen del proyecto
+
+**Nombre:** DevAgent Quality Gate
+**Curso:** Tópicos Especiales II — Prof. Regis Rivera (proyecto final individual)
+**Estudiante:** Nicolas Athanasiadis
+**Objetivo:** Acelerar el ciclo de desarrollo de software con IA generativa sin sacrificar calidad, produciendo código + tests + docs validados y auditables.
+
+## 2. Idea (oración para Teams)
+
+Plataforma SaaS que acelera el ciclo de desarrollo de software convirtiendo historias de usuario en código, pruebas unitarias y documentación, validados automáticamente (tests, lint y reglas de calidad) y revisados por un humano antes de integrarse, dirigida a equipos pequeños y medianas empresas.
+
+## 3. Estructura de carpetas
+
+```
+Semestral/
+├── README.md
+├── PRD.md
+├── ARQUITECTURA.md
+├── PLAN_SLICES.md
+├── MODELO_DECISION.md
+├── RIESGOS.md
+├── BUSINESS.md
+├── ENTREGA_CHECKLIST.md
+├── TODO.md
+├── CONTEXTO_IA.md          ← este archivo (actualizar siempre)
+└── Planificacion/
+    ├── INDEX.md
+    ├── 00_VISION_Y_ALCANCE.md
+    ├── 01_LOGICA_NEGOCIO.md
+    ├── 02_ARQUITECTURA_DETALLADA.md
+    ├── 03_MODELO_DATOS.md
+    ├── 04_API_CONTRATOS.md
+    ├── 05_FLUJO_USUARIO.md
+    ├── 06_SEGURIDAD_GUARDRAILS.md
+    ├── 07_PLAN_DESARROLLO.md
+    ├── 08_TESTING_CALIDAD.md
+    ├── 09_DEPLOY_OPERACIONES.md
+    └── 10_METRICAS_KPI.md
+```
+
+(Cuando se cree código, agregar carpeta `src/` y `tests/`.)
+
+## 4. Stack tecnológico
+
+- Python 3.10+
+- pydantic, requests, pytest, ruff
+- LLM: OpenAI/Anthropic (cloud) o Ollama (local fallback)
+- Ejecución de tests en sandbox (subprocess + timeout)
+
+## 5. Convenciones
+
+- Código en `src/devagent/`
+- Tests en `tests/`
+- Salida de ejecuciones en `out/<run_id>/`
+- Logs en `logs/`
+- Prompts y respuestas documentados en `docs/prompts/`
+- Evidencias en `docs/evidencias/`
+
+## 6. Estado actual
+
+**Fase:** Sprint 6 completado — Proyecto empaquetado + interfaz web.
+
+**Completado:**
+- Idea y alcance definidos.
+- Documentación de negocio y técnica.
+- Plan de slices y sprints.
+- TODO y contexto inicial.
+- Setup del proyecto Python (pyproject.toml).
+- Modelos Pydantic (models.py).
+- LLMClient (OpenAI + Ollama).
+- GeneratorService con prompt estructurado.
+- CLI `generate` funcional con validación y decisión.
+- SandboxRunner (subprocess + timeout + temp dir).
+- ValidatorService (tests + lint + esquema).
+- DecisionService (probabilidad + política + fallback).
+- CLI `decide` con umbral configurable.
+- EvidenceService (expediente Markdown/JSON).
+- CLI `review` y `report`.
+- Guardrails de entrada y salida.
+- Interfaz web (FastAPI + HTML) para demo.
+- Tests unitarios (9 pasan).
+- Presentación (PRESENTACION.md).
+- Empaquetado (Semestral.zip).
+
+**Pendiente:**
+- Enviar tema por Teams (antes del 24/11).
+
+## 7. Próximos pasos (siguiente sesión)
+
+1. Instalar fastapi/uvicorn: pip install fastapi uvicorn.
+2. Levantar servidor: python -m devagent.cli serve.
+3. Enviar tema por Teams (antes del 24/11).
+4. Preparar demo en vivo con Ollama local.
+5. Actualizar TODO.md y CONTEXTO_IA.md.
+
+## 8. Reglas para la IA
+
+- Leer este archivo al inicio de cada sesión.
+- Actualizar "Estado actual" y "Próximos pasos" al finalizar.
+- No cambiar el alcance del MVP sin actualizar `00_VISION_Y_ALCANCE.md`.
+- Registrar decisiones importantes en `CONTEXTO_IA.md`.
+- Mantener `TODO.md` sincronizado con el progreso real.
+- Si se pierde contexto, este archivo + `INDEX.md` + `TODO.md` son suficientes para continuar.
+
+## 9. Decisiones registradas
+
+- 2026-11-24: Implementado Slice 1 con LLMClient soportando OpenAI y Ollama; generador devuelve JSON validado con Pydantic.
+
+## 10. Referencias clave
+
+- `Planificacion/INDEX.md` — índice de documentación técnica.
+- `TODO.md` — orden de implementación.
+- `ENTREGA_CHECKLIST.md` — entregables finales.
+- `COMO_LEVANTAR.md` — cómo levantar y revisar el proyecto.
+- Laboratorios del curso: Lab 14 (n8n), Lab 15 (Jev/LLM), Parcial 1/2.
+
+## 11. Protocolo de actualización (para la IA)
+
+Al finalizar cada sesión de trabajo, la IA debe:
+1. Actualizar "Estado actual" con lo completado.
+2. Actualizar "Próximos pasos" con las siguientes tareas.
+3. Marcar checkboxes en `TODO.md`.
+4. Agregar decisiones nuevas en "Decisiones registradas".
+5. Guardar este archivo.
+
+Si la IA pierde contexto, debe leer este archivo primero, luego `TODO.md`, luego `Planificacion/INDEX.md`, y continuar desde "Próximos pasos".

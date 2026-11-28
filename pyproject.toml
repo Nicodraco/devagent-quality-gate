@@ -1,0 +1,25 @@
+[project]
+name = "devagent-quality-gate"
+version = "0.1.0"
+description = "Acelera desarrollo con IA sin sacrificar calidad"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.0",
+  "requests>=2.31",
+  "ruff>=0.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+web = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+devagent = "devagent.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

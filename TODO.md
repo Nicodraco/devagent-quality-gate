@@ -1,0 +1,46 @@
+# TODO — DevAgent Quality Gate
+
+Orden recomendado (slices verticales). Marcar [x] al completar.
+
+## Sprint 1 — Fundación
+- [x] Setup proyecto Python (`pyproject.toml`, ruff, pytest)
+- [x] Modelos Pydantic (`GeneratedArtifact`, `ValidationResult`, `Decision`, `Expediente`)
+- [x] `LLMClient` (OpenAI + Ollama)
+- [x] `GeneratorService` con prompt estructurado
+- [x] CLI base (`generate`) mostrando JSON
+
+## Sprint 2 — Validación
+- [x] `SandboxRunner` (subprocess + timeout + temp dir)
+- [x] `ValidatorService` (tests + lint + esquema)
+- [x] Manejo de errores y reintentos (2x) — en generator
+- [x] Caso que pasa y caso que falla verificados
+
+## Sprint 3 — Decisión
+- [x] `DecisionService` (probabilidad + política)
+- [x] Umbrales configurables
+- [x] Fallback local (Ollama) — LLMClient
+- [ ] Tabla de 5+ casos con decisión y acción
+
+## Sprint 4 — Evidencia y CLI
+- [x] `EvidenceService` (expediente Markdown/JSON)
+- [x] CLI completa (`generate/validate/decide/review/report`)
+- [x] Etiquetas VISTO/INFERIDO/DESCONOCIDO
+
+## Sprint 5 — Hardening
+- [x] Guardrails de entrada (longitud, patrones sospechosos)
+- [x] Guardrails de salida (imports peligrosos)
+- [x] Caso ambiguo y caso de inyección (guardrails implementados)
+- [x] Métricas y logs (duracion_s en validación)
+
+## Sprint 6 — Entrega
+- [x] Documentación final (README, PRD, etc.)
+- [x] Presentación (outline en PRESENTACION.md)
+- [x] Interfaz web (FastAPI + HTML) para demo
+- [x] Empaquetado (ZIP) — Semestral.zip
+- [ ] Enviar tema por Teams (antes del 24/11)
+
+## Tareas transversales
+- [ ] Mantener `CONTEXTO_IA.md` actualizado al final de cada sesión
+- [ ] Actualizar `TODO.md` al completar cada tarea
+- [ ] Registrar prompts y respuestas (PDF)
+- [ ] Guardar evidencias (capturas/logs)
