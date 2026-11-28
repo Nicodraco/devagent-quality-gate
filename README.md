@@ -70,4 +70,4 @@ Semestral/
 
 ## Estado
 
-Documentación inicial. Listo para convertirse en asignación de proyecto final (tema a enviar por Teams antes del 24 de noviembre).
+Proyecto implementado y listo para entrega. Código, documentación y recursos están incluidos en `Semestral.zip`; repositorio: https://github.com/Nicodraco/devagent-quality-gate

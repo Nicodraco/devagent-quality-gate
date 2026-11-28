@@ -37,7 +37,9 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [x] Presentación (PPTX agregado por el usuario)
 - [x] Interfaz web (FastAPI + HTML) para demo
 - [x] Empaquetado (ZIP) — Semestral.zip
-- [x] Repositorio Git completo (commits, issues, PRs, specs)
+- [x] Repositorio GitHub público con `main`, `dev` y `v0.1.0`
+- [x] Issues #1–#3 creados y cerrados en GitHub
+- [x] PR #4–#5 creados y mergeados en `main`
 - [ ] Enviar proyecto en MS Teams (antes del 16/12 5:30 PM)
 
 ## Tareas transversales
@@ -47,6 +49,7 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [ ] Guardar evidencias (capturas/logs)
 
 ## Git y trazabilidad (según PDF)
+- [x] Repositorio GitHub: https://github.com/Nicodraco/devagent-quality-gate
 - [x] Repositorio Git inicializado (branch main)
 - [x] Commits identificables (humano/agente)
 - [x] Issues documentados (docs/issues/)

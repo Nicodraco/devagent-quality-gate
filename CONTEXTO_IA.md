@@ -95,7 +95,7 @@ Semestral/
 - Interfaz web (FastAPI + HTML) para demo.
 - Tests unitarios (9 pasan).
 - Presentación (PPTX agregado por el usuario).
-- Repositorio Git (branches, commits, issues, PRs, changelog).
+- Repositorio GitHub público con `main`, `dev` y `v0.1.0`; issues #1–#3 cerrados y PR #4–#5 mergeados.
 - Specs completas (outcome, architecture, business-rules, api, acceptance-criteria, ai-log).
 - Multiagentes y roles documentados.
 - Deployment y feedback documentados.
@@ -106,13 +106,10 @@ Semestral/
 - Presentación (máx. 4 min, 5 diapositivas) el 14/12.
 - Asistir a exposiciones de compañeros.
 
-## 7. Próximos pasos (siguiente sesión)
+## 7. Próximos pasos
 
-1. Instalar fastapi/uvicorn: pip install fastapi uvicorn.
-2. Levantar servidor: python -m devagent.cli serve.
-3. Enviar tema por Teams (antes del 24/11).
-4. Preparar demo en vivo con Ollama local.
-5. Actualizar TODO.md y CONTEXTO_IA.md.
+1. Subir `Semestral.zip` y el enlace del repositorio a MS Teams "Proyecto Final" antes del 16/12 5:30 PM.
+2. Preparar la demo en vivo con Ollama local y la presentación final.
 
 ## 8. Reglas para la IA
 
