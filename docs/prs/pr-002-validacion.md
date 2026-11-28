@@ -16,3 +16,4 @@
 ## Trazabilidad GitHub
 - Registro retrospectivo vinculado a la implementación existente en `bbc59c1` y su integración posterior en CLI en `d5fafb5`.
 - Issue relacionado: #2.
+- Pull request: https://github.com/Nicodraco/devagent-quality-gate/pull/5
