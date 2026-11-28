@@ -40,7 +40,19 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [ ] Enviar tema por Teams (antes del 24/11)
 
 ## Tareas transversales
-- [ ] Mantener `CONTEXTO_IA.md` actualizado al final de cada sesión
-- [ ] Actualizar `TODO.md` al completar cada tarea
+- [x] Mantener `CONTEXTO_IA.md` actualizado al final de cada sesión
+- [x] Actualizar `TODO.md` al completar cada tarea
 - [ ] Registrar prompts y respuestas (PDF)
 - [ ] Guardar evidencias (capturas/logs)
+
+## Git y trazabilidad (según PDF)
+- [x] Repositorio Git inicializado (branch main)
+- [x] Commits identificables (humano/agente)
+- [x] Issues documentados (docs/issues/)
+- [x] PRs documentados (docs/prs/)
+- [x] Historial de cambios (docs/changelog.md)
+- [x] Modelo de datos (src/devagent/models.py)
+- [x] Diagrama arquitectura (specs/architecture.md)
+- [x] README
+- [x] AI Development Log (specs/ai-log.md)
+- [x] Specs (outcome, architecture, business-rules, api, acceptance-criteria, ai-log)
