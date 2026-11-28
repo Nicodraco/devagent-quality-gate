@@ -12,3 +12,7 @@
 ## Revisión
 - Código revisado y aprobado.
 - Tests añadidos en `tests/test_models.py`.
+
+## Trazabilidad GitHub
+- Registro retrospectivo vinculado a la implementación existente en el commit `a70286a`.
+- Issue relacionado: #1.
