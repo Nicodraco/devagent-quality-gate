@@ -15,6 +15,7 @@
 ## 1. Resumen del proyecto
 
 **Nombre:** DevAgent Quality Gate
+**Repositorio GitHub:** https://github.com/Nicodraco/devagent-quality-gate
 **Curso:** Tópicos Especiales II — Prof. Regis Rivera (proyecto final individual)
 **Estudiante:** Nicolas Athanasiadis
 **Objetivo:** Acelerar el ciclo de desarrollo de software con IA generativa sin sacrificar calidad, produciendo código + tests + docs validados y auditables.
