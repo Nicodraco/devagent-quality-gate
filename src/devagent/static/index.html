@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DevAgent Quality Gate</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #f7f7f7; }
+  h1 { color: #0d4f4a; }
+  textarea { width: 100%; height: 120px; padding: 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 6px; }
+  button { background: #0d4f4a; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  button:hover { background: #0a3a36; }
+  .card { background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  pre { background: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+  .ok { background: #d4edda; color: #155724; }
+  .warn { background: #fff3cd; color: #856404; }
+  .bad { background: #f8d7da; color: #721c24; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  label { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>DevAgent Quality Gate</h1>
+<p>Convierte una historia de usuario en código + tests + docs, validados y con decisión automática.</p>
+
+<div class="card">
+  <label for="historia">Historia de usuario:</label>
+  <textarea id="historia" placeholder="Ej: Función que calcula el total de una factura con propina opcional."></textarea>
+  <div class="row">
+    <label for="threshold">Umbral:</label>
+    <input type="number" id="threshold" value="0.80" step="0.05" min="0" max="1" style="width:80px;">
+    <button onclick="generar()">Generar</button>
+  </div>
+</div>
+
+<div id="resultado" style="display:none;">
+  <div class="card">
+    <h2>Resultado</h2>
+    <p><strong>Run ID:</strong> <span id="runid"></span></p>
+    <p><strong>Decisión:</strong> <span id="decision" class="badge"></span></p>
+    <p><strong>Probabilidad:</strong> <span id="prob"></span></p>
+    <p><strong>Motivo:</strong> <span id="motivo"></span></p>
+    <p><strong>Validación:</strong> tests=<span id="tests"></span>, lint=<span id="lint"></span>, esquema=<span id="esq"></span></p>
+  </div>
+
+  <div class="card">
+    <h3>Código</h3>
+    <pre id="codigo"></pre>
+  </div>
+
+  <div class="card">
+    <h3>Tests</h3>
+    <pre id="testscode"></pre>
+  </div>
+
+  <div class="card">
+    <h3>Documentación</h3>
+    <pre id="docs"></pre>
+  </div>
+
+  <div class="card">
+    <h3>Expediente</h3>
+    <pre id="expediente"></pre>
+  </div>
+</div>
+
+<script>
+async function generar() {
+  const historia = document.getElementById('historia').value.trim();
+  const threshold = parseFloat(document.getElementById('threshold').value);
+  if (!historia) { alert('Ingresa una historia de usuario.'); return; }
+  const btn = document.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = 'Generando...';
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({historia, threshold})
+    });
+    const data = await res.json();
+    if (!res.ok) { alert(JSON.stringify(data)); return; }
+    document.getElementById('runid').textContent = data.run_id;
+    const d = data.decision;
+    const badge = document.getElementById('decision');
+    badge.textContent = d.tipo;
+    badge.className = 'badge ' + (d.tipo === 'APROBADO' ? 'ok' : (d.tipo === 'REVISION_MANUAL' ? 'warn' : 'bad'));
+    document.getElementById('prob').textContent = d.p_aprobar;
+    document.getElementById('motivo').textContent = d.motivo;
+    const v = data.validation;
+    document.getElementById('tests').textContent = v.tests_pass;
+    document.getElementById('lint').textContent = v.lint_ok;
+    document.getElementById('esq').textContent = v.esquema_ok;
+    document.getElementById('codigo').textContent = data.artifact.codigo;
+    document.getElementById('testscode').textContent = data.artifact.tests;
+    document.getElementById('docs').textContent = data.artifact.documentacion;
+    document.getElementById('expediente').textContent = data.expediente_md;
+    document.getElementById('resultado').style.display = 'block';
+  } catch (e) {
+    alert('Error: ' + e);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generar';
+  }
+}
+</script>
+</body>
+</html>
