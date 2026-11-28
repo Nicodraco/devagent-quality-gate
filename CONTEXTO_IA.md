@@ -119,6 +119,8 @@ Semestral/
 ## 9. Decisiones registradas
 
 - 2026-11-24: Implementado Slice 1 con LLMClient soportando OpenAI y Ollama; generador devuelve JSON validado con Pydantic.
+- 2026-11-28: Inicializado repositorio Git con commits identificables (humano/agente), issues y PRs documentados.
+- 2026-11-28: Agregados specs (outcome, architecture, business-rules, api, acceptance-criteria, ai-log) y docs (agents, deployment, feedback, changelog).
 
 ## 10. Referencias clave
 
