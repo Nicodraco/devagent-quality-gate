@@ -34,10 +34,11 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 
 ## Sprint 6 — Entrega
 - [x] Documentación final (README, PRD, etc.)
-- [x] Presentación (outline en PRESENTACION.md)
+- [x] Presentación (PPTX agregado por el usuario)
 - [x] Interfaz web (FastAPI + HTML) para demo
 - [x] Empaquetado (ZIP) — Semestral.zip
-- [ ] Enviar tema por Teams (antes del 24/11)
+- [x] Repositorio Git completo (commits, issues, PRs, specs)
+- [ ] Enviar proyecto en MS Teams (antes del 16/12 5:30 PM)
 
 ## Tareas transversales
 - [x] Mantener `CONTEXTO_IA.md` actualizado al final de cada sesión

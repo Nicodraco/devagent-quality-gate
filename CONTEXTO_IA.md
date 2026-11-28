@@ -72,7 +72,7 @@ Semestral/
 
 ## 6. Estado actual
 
-**Fase:** Sprint 6 completado — Proyecto empaquetado + interfaz web.
+**Fase:** PROYECTO COMPLETO — Listo para entrega.
 
 **Completado:**
 - Idea y alcance definidos.
@@ -93,11 +93,17 @@ Semestral/
 - Guardrails de entrada y salida.
 - Interfaz web (FastAPI + HTML) para demo.
 - Tests unitarios (9 pasan).
-- Presentación (PRESENTACION.md).
+- Presentación (PPTX agregado por el usuario).
+- Repositorio Git (branches, commits, issues, PRs, changelog).
+- Specs completas (outcome, architecture, business-rules, api, acceptance-criteria, ai-log).
+- Multiagentes y roles documentados.
+- Deployment y feedback documentados.
 - Empaquetado (Semestral.zip).
 
-**Pendiente:**
-- Enviar tema por Teams (antes del 24/11).
+**Pendiente (manual):**
+- Enviar proyecto en MS Teams "Proyecto Final" antes del 16/12 5:30 PM.
+- Presentación (máx. 4 min, 5 diapositivas) el 14/12.
+- Asistir a exposiciones de compañeros.
 
 ## 7. Próximos pasos (siguiente sesión)
 
