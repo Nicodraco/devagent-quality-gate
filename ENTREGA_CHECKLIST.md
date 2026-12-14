@@ -20,7 +20,8 @@ Revisada según la guía oficial `DSaIA-ProyectoFinal-1GS242.pdf`.
 
 ## Presentación y demo
 
-- [x] PPTX con máximo 5 diapositivas; incluye diseño original y arquitectura final.
+- [x] PPTX con máximo 5 diapositivas; incluye una reconstrucción del diseño inicial y la arquitectura final.
+- [ ] Confirmar que la reconstrucción coincide con el diagrama original enviado al profesor; no se encontró ese archivo exacto en las carpetas locales.
 - [x] AI Development Log y artefactos requeridos incluidos.
 - [x] Demo web local probada con Ollama `qwen2.5-coder:3b`: generación aprobada, tests, lint, esquema y guardrail E2E correctos.
 - [ ] Ensayar para no exceder 4 minutos y probar la demo en el equipo de exposición.
