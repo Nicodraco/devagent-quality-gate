@@ -40,6 +40,7 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [x] Repositorio GitHub público con `main`, `dev` y `v0.1.0`
 - [x] Issues #1–#3 creados y cerrados en GitHub
 - [x] PR #4–#5 creados y mergeados en `main`
+- [x] Cambios finales publicados en `origin/main` (`ab178b7`)
 - [ ] Enviar proyecto en MS Teams (antes del 16/12 5:30 PM)
 
 ## Tareas transversales
@@ -62,6 +63,5 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [x] Specs (outcome, architecture, business-rules, api, acceptance-criteria, ai-log)
 
 ## Pendientes antes de entregar
-- [ ] Publicar los commits/cambios locales en `origin/main`.
 - [ ] Ensayar la presentación en un máximo de 4 minutos.
 - [ ] Subir `Semestral_Entrega.zip` y el enlace del repositorio a MS Teams antes del 16/12 a las 5:30 PM.

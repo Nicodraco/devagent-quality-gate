@@ -70,4 +70,4 @@ Semestral/
 
 ## Estado
 
-Implementación y demo local verificadas. Antes del envío, consulta `ENTREGA_CHECKLIST.md`: quedan por publicar en `origin/main` cuatro commits locales y las modificaciones finales, además de ensayar la exposición dentro del límite oficial de cuatro minutos. Repositorio: https://github.com/Nicodraco/devagent-quality-gate
+Implementación, pruebas y demo verificadas; los cambios finales están publicados en `main` (`ab178b7`). Antes del envío, consulta `ENTREGA_CHECKLIST.md` y ensaya la exposición dentro del límite oficial de cuatro minutos. Repositorio: https://github.com/Nicodraco/devagent-quality-gate

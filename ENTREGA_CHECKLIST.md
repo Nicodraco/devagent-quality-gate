@@ -27,7 +27,7 @@ Revisada según la guía oficial `DSaIA-ProyectoFinal-1GS242.pdf`.
 
 ## Antes de enviar
 
-- [ ] Publicar en `origin/main` los 4 commits ya creados y las modificaciones finales aún sin commit.
+- [x] Publicar los cambios finales en `origin/main` (`ab178b7`).
 - [ ] Subir el ZIP y el enlace del repositorio a MS Teams, asignación “Proyecto Final”, antes del 16 de diciembre a las 5:30 PM.
 
 La guía oficial no exige los PDFs adicionales de prompts y ajustes que aparecen en algunos checklists anteriores. Las métricas estadísticas de rendimiento se retiraron de la presentación porque no había datos suficientes para respaldarlas.

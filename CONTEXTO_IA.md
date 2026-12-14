@@ -73,7 +73,7 @@ Semestral/
 
 ## 6. Estado actual
 
-**Fase:** Implementación y demo local verificadas. Antes de enviar quedan publicar los cambios actuales en GitHub, ensayar los 4 minutos y subir los archivos a Teams.
+**Fase:** Implementación y demo local verificadas; cambios finales publicados en GitHub (`ab178b7`). Antes de enviar quedan ensayar los 4 minutos y subir los archivos a Teams.
 
 **Completado:**
 - Idea y alcance definidos.
@@ -100,6 +100,7 @@ Semestral/
 - Presentación PPTX ajustada a 5 diapositivas, con diseño inicial y arquitectura final, guion de 4 minutos y datos verificables.
 - Checklist contrastado con la guía oficial; métricas no comprobadas retiradas de las diapositivas.
 - Repositorio GitHub público con `main`, `dev` y `v0.1.0`; issues #1–#3 cerrados y PR #4–#5 mergeados.
+- Cambios finales sincronizados en `origin/main` (`ab178b7`).
 - Specs completas (outcome, architecture, business-rules, api, acceptance-criteria, ai-log).
 - Multiagentes y roles documentados.
 - Deployment y feedback documentados.
@@ -112,9 +113,8 @@ Semestral/
 
 ## 7. Próximos pasos
 
-1. Publicar en GitHub los commits locales y cambios finales, verificando `origin/main`.
-2. Ensayar el guion para no superar cuatro minutos y probar la interfaz en el equipo de exposición.
-3. Subir `Semestral_Entrega.zip` y el enlace del repositorio a MS Teams "Proyecto Final" antes del 16/12 5:30 PM.
+1. Ensayar el guion para no superar cuatro minutos y probar la interfaz en el equipo de exposición.
+2. Subir `Semestral_Entrega.zip` y el enlace del repositorio a MS Teams "Proyecto Final" antes del 16/12 5:30 PM.
 
 ## 8. Reglas para la IA
 
