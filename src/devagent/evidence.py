@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .models import Decision, Expediente, GeneratedArtifact, ValidationResult
+from .models import Decision, Expediente, GeneratedArtifact, RequirementsReview, ValidationResult
 
 
 class EvidenceService:
@@ -10,20 +10,28 @@ class EvidenceService:
         self,
         run_id: str,
         historia: str,
-        artifact: GeneratedArtifact,
-        validation: ValidationResult,
+        artifact: GeneratedArtifact | None,
+        validation: ValidationResult | None,
         decision: Decision,
         accion_final: str,
         etiquetas: list[str] | None = None,
+        revision_requisitos: RequirementsReview | None = None,
     ) -> Expediente:
+        if etiquetas is None:
+            etiquetas = (
+                ["VISTO: codigo.py", "VISTO: tests.py", "INFERIDO: calidad"]
+                if artifact
+                else ["VISTO: historia de usuario", "REVISION: requisitos incompletos"]
+            )
         return Expediente(
             id=run_id,
             historia=historia,
             artefacto=artifact,
             validacion=validation,
             decision=decision,
+            revision_requisitos=revision_requisitos,
             accion_final=accion_final,
-            etiquetas=etiquetas or ["VISTO: codigo.py", "VISTO: tests.py", "INFERIDO: calidad"],
+            etiquetas=etiquetas,
         )
 
     @staticmethod
@@ -32,10 +40,21 @@ class EvidenceService:
         lines.append(f"# Expediente {exp.id}\n")
         lines.append("## Historia\n")
         lines.append(exp.historia + "\n")
+        if exp.revision_requisitos:
+            lines.append("## Revisión de requisitos\n")
+            lines.append(f"- completa: {exp.revision_requisitos.completa}")
+            for ambiguity in exp.revision_requisitos.ambiguedades:
+                lines.append(f"- ambigüedad: {ambiguity}")
+            for question in exp.revision_requisitos.preguntas:
+                lines.append(f"- pregunta: {question}")
+            lines.append("")
         lines.append("## Artefacto\n")
-        lines.append("- codigo.py (VISTO)")
-        lines.append("- tests.py (VISTO)")
-        lines.append("- README.md (INFERIDO)\n")
+        if exp.artefacto:
+            lines.append("- codigo.py (VISTO)")
+            lines.append("- tests.py (VISTO)")
+            lines.append("- README.md (INFERIDO)\n")
+        else:
+            lines.append("- No generado: la historia requiere aclaraciones.\n")
         lines.append("## Validación\n")
         if exp.validacion:
             lines.append(f"- tests_pass: {exp.validacion.tests_pass}")
@@ -46,10 +65,17 @@ class EvidenceService:
                 lines.append("- errores:")
                 for e in exp.validacion.errores:
                     lines.append(f"  - {e}")
+        else:
+            lines.append("- No ejecutada: revisión de requisitos previa a la generación.")
         lines.append("\n## Decisión\n")
         if exp.decision:
             lines.append(f"- tipo: {exp.decision.tipo}")
-            lines.append(f"- p_aprobar: {exp.decision.p_aprobar}")
+            p_aprobar = (
+                exp.decision.p_aprobar
+                if exp.decision.p_aprobar is not None
+                else "No aplica (revisión previa a la generación)"
+            )
+            lines.append(f"- p_aprobar: {p_aprobar}")
             lines.append(f"- motivo: {exp.decision.motivo}")
             lines.append(f"- origen: {exp.decision.origen}")
         lines.append(f"\n## Acción final\n{exp.accion_final}\n")

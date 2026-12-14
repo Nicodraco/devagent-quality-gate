@@ -19,7 +19,7 @@ DevAgent Quality Gate es un asistente de desarrollo con IA que recibe una histor
 3. Documentación mínima (README del módulo).
 4. Un **expediente de evidencia** con resultados de validación y la decisión final.
 
-La plataforma no busca “generar código sin control”. Su propuesta de valor es **acelerar sin sacrificar calidad**: cada artefacto generado pasa por validaciones deterministas (tests, lint, esquema) y por una decisión tipada con umbral configurable, que puede escalar a revisión humana.
+La plataforma no busca “generar código sin control”. Antes de generar, revisa si la historia define suficiente alcance; requisitos faltantes o una petición abierta como “hazme un software entero” se derivan a revisión manual, sin generar código. Las historias suficientemente concretas pasan por validaciones deterministas (tests, lint, esquema) y una decisión tipada con umbral configurable.
 
 ## Objetivo del proyecto
 
@@ -36,6 +36,7 @@ Demostrar cómo utilizar IA generativa (apalancada con agentes) para acelerar el
 
 **Dentro del alcance**
 - Entrada: una historia de usuario en texto.
+- Revisión previa de requisitos para pedir aclaraciones cuando faltan reglas de negocio o alcance.
 - Salida: módulo en **Python** (funciones acotadas) + pruebas unitarias con `unittest`/`pytest` + README corto.
 - Validaciones automáticas: ejecución de tests, lint básico, verificación de esquema de salida.
 - Decisión: `APROBADO` / `REVISIÓN MANUAL` / `RECHAZADO`, con umbral configurable.
@@ -70,4 +71,4 @@ Semestral/
 
 ## Estado
 
-Implementación, pruebas y demo verificadas; los cambios finales están publicados en `main` (`ab178b7`). Antes del envío, consulta `ENTREGA_CHECKLIST.md` y ensaya la exposición dentro del límite oficial de cuatro minutos. Repositorio: https://github.com/Nicodraco/devagent-quality-gate
+Implementación y pruebas verificadas (`18` pasan). La rama `main` se sincroniza con los cambios de revisión de requisitos incluidos en el paquete de entrega. Antes del envío, consulta `ENTREGA_CHECKLIST.md` y ensaya la exposición dentro del límite oficial de cuatro minutos. Repositorio: https://github.com/Nicodraco/devagent-quality-gate

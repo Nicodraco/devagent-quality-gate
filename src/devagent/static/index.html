@@ -17,6 +17,7 @@
   .bad { background: #f8d7da; color: #721c24; }
   .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
   label { font-weight: 600; }
+  small { color: #555; }
 </style>
 </head>
 <body>
@@ -31,6 +32,7 @@
     <input type="number" id="threshold" value="0.80" step="0.05" min="0" max="1" style="width:80px;">
     <button onclick="generar()">Generar</button>
   </div>
+  <p><small>El umbral se aplica después de generar. Si faltan reglas en la historia, se solicita revisión manual antes de generar.</small></p>
 </div>
 
 <div id="resultado" style="display:none;">
@@ -40,7 +42,12 @@
     <p><strong>Decisión:</strong> <span id="decision" class="badge"></span></p>
     <p><strong>Probabilidad:</strong> <span id="prob"></span></p>
     <p><strong>Motivo:</strong> <span id="motivo"></span></p>
-    <p><strong>Validación:</strong> tests=<span id="tests"></span>, lint=<span id="lint"></span>, esquema=<span id="esq"></span></p>
+    <p><strong>Validación:</strong> <span id="validacion"></span></p>
+  </div>
+
+  <div id="revisionRequisitos" class="card" style="display:none;">
+    <h3>Requisitos por aclarar</h3>
+    <pre id="detalleRequisitos"></pre>
   </div>
 
   <div class="card">
@@ -85,15 +92,29 @@ async function generar() {
     const badge = document.getElementById('decision');
     badge.textContent = d.tipo;
     badge.className = 'badge ' + (d.tipo === 'APROBADO' ? 'ok' : (d.tipo === 'REVISION_MANUAL' ? 'warn' : 'bad'));
-    document.getElementById('prob').textContent = d.p_aprobar;
+    document.getElementById('prob').textContent = d.p_aprobar === null
+      ? 'No aplica (revisión antes de generar)'
+      : d.p_aprobar;
     document.getElementById('motivo').textContent = d.motivo;
     const v = data.validation;
-    document.getElementById('tests').textContent = v.tests_pass;
-    document.getElementById('lint').textContent = v.lint_ok;
-    document.getElementById('esq').textContent = v.esquema_ok;
-    document.getElementById('codigo').textContent = data.artifact.codigo;
-    document.getElementById('testscode').textContent = data.artifact.tests;
-    document.getElementById('docs').textContent = data.artifact.documentacion;
+    document.getElementById('validacion').textContent = v
+      ? `tests=${v.tests_pass}, lint=${v.lint_ok}, esquema=${v.esquema_ok}`
+      : 'No ejecutada: faltan requisitos antes de generar.';
+    const revision = data.requirements_review;
+    const revisionRequisitos = document.getElementById('revisionRequisitos');
+    revisionRequisitos.style.display = revision && !revision.completa ? 'block' : 'none';
+    document.getElementById('detalleRequisitos').textContent = revision
+      ? `Ambigüedades:\n${revision.ambiguedades.map(item => `- ${item}`).join('\n')}\n\nPreguntas:\n${revision.preguntas.map(item => `- ${item}`).join('\n')}`
+      : '';
+    document.getElementById('codigo').textContent = data.artifact
+      ? data.artifact.codigo
+      : 'No generado: primero hay que aclarar los requisitos.';
+    document.getElementById('testscode').textContent = data.artifact
+      ? data.artifact.tests
+      : 'No generado hasta resolver las preguntas pendientes.';
+    document.getElementById('docs').textContent = data.artifact
+      ? data.artifact.documentacion
+      : 'No generada hasta resolver las preguntas pendientes.';
     document.getElementById('expediente').textContent = data.expediente_md;
     document.getElementById('resultado').style.display = 'block';
   } catch (e) {

@@ -3,11 +3,11 @@
 ## 1. Requisitos previos
 
 - Python 3.10 o superior.
-- (Opcional) Ollama instalado para modelo local: https://ollama.com
-- (Opcional) API key de OpenAI/Anthropic si no usas Ollama.
+- Ollama instalado y activo para el modelo local: https://ollama.com
+- Modelo `qwen2.5-coder:3b` descargado.
 
 Verificar Python:
-```powershell
+```cmd
 python --version
 ```
 
@@ -19,26 +19,26 @@ C:\Users\Usuario\Desktop\Topicos II\Semestral
 
 ## 3. Instalar dependencias
 
-Abrir PowerShell en la carpeta del proyecto:
+Abrir CMD o PowerShell en la carpeta del proyecto:
 
-```powershell
+```cmd
 cd "C:\Users\Usuario\Desktop\Topicos II\Semestral"
-pip install -e .
+python -m pip install -e ".[dev,web]"
 ```
 
-Esto instala: pydantic, requests, ruff, pytest.
+Esto instala las dependencias del proyecto, pruebas y servidor web.
 
 ## 4. Configurar el modelo (LLM)
 
 ### Opción A — Ollama (local, recomendado para pruebas)
-```powershell
+```cmd
 # Instalar modelo (una sola vez)
-ollama pull qwen3:4b
+ollama pull qwen2.5-coder:3b
 
-# Variables de entorno (en la misma sesión de PowerShell)
-$env:LLM_PROVIDER="ollama"
-$env:LLM_MODEL="qwen3:4b"
-$env:OLLAMA_URL="http://localhost:11434"
+# Variables de entorno en CMD (misma ventana que usará el servidor)
+set "LLM_PROVIDER=ollama"
+set "LLM_MODEL=qwen2.5-coder:3b"
+set "OLLAMA_URL=http://localhost:11434"
 ```
 
 ### Opción B — OpenAI (cloud)
@@ -48,63 +48,66 @@ $env:LLM_MODEL="gpt-4o-mini"
 $env:LLM_API_KEY="tu_api_key_aqui"
 ```
 
+El revisor LLM y el generador usan el mismo proveedor configurado.
+
 ## 5. Ejecutar los tests
 
-```powershell
+```cmd
 cd "C:\Users\Usuario\Desktop\Topicos II\Semestral"
-$env:PYTHONPATH="src"
+set "PYTHONPATH=src"
 python -m pytest -q
 ```
 
-Resultado esperado: `9 passed`.
+Resultado esperado: `18 passed`.
 
 ## 6. Usar el CLI
 
 ### Ayuda general
-```powershell
-$env:PYTHONPATH="src"
+```cmd
+set "PYTHONPATH=src"
 python -m devagent.cli --help
 ```
 
 ### Generar un módulo
-```powershell
+```cmd
 python -m devagent.cli generate "Función que calcula el total de una factura con propina opcional"
 ```
 
 Salida: run_id y ruta en `out\run_<timestamp>\`.
 
 ### Decidir aprobación con umbral
-```powershell
+```cmd
 python -m devagent.cli decide run_1234567890 --threshold 0.80
 ```
 
+El umbral es el mínimo para aprobar automáticamente. Con el valor predeterminado `0.80`, una puntuación menor que `0.80` puede ser revisión manual (`0.45` a `<0.80`) o rechazo (`<0.45`). Si fallan los tests o el esquema, se rechaza automáticamente sin importar el umbral. **Poner el umbral en `0` no fuerza un rechazo**: toda puntuación válida (`0` a `1`) sería mayor o igual que cero y, si tests y esquema pasan, se aprobaría.
+
 ### Revisión humana
-```powershell
+```cmd
 python -m devagent.cli review run_1234567890 --action approve
 ```
 
 ### Ver expediente
-```powershell
+```cmd
 python -m devagent.cli report run_1234567890 --format md
 ```
 
 ## 6.5 Interfaz web (opcional, para presentación)
 
-Instalar dependencias web:
-```powershell
-pip install fastapi uvicorn
-```
-
-Levantar servidor:
-```powershell
+Levantar el servidor desde CMD:
+```cmd
 cd "C:\Users\Usuario\Desktop\Topicos II\Semestral"
-$env:PYTHONPATH="src"
+set "PYTHONPATH=src"
+set "LLM_PROVIDER=ollama"
+set "LLM_MODEL=qwen2.5-coder:3b"
 python -m devagent.cli serve --host 127.0.0.1 --port 8000
 ```
 
 Abrir en el navegador: http://127.0.0.1:8000
 
 La interfaz permite ingresar la historia de usuario, generar y ver código, tests, docs, validación, decisión y expediente.
+
+Antes de generar, revisa los requisitos: “Hazme un software entero” o una historia que diga que faltan reglas de negocio produce `REVISION_MANUAL` y preguntas para precisar el alcance. No se genera código ni se aplica el umbral hasta aclarar la historia. Solicitudes convencionales, como sumar dos números, continúan al flujo normal.
 
 ## 7. Revisar evidencias generadas
 
@@ -136,8 +139,8 @@ Abrir `expediente.md` para ver el resumen completo.
 
 ### "ModuleNotFoundError: No module named 'devagent'"
 Asegúrate de definir `PYTHONPATH=src`:
-```powershell
-$env:PYTHONPATH="src"
+```cmd
+set "PYTHONPATH=src"
 ```
 
 ### "No se puede conectar a Ollama"
