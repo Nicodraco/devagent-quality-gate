@@ -1,16 +1,5 @@
-# Diseño inicial de alto nivel — DevAgent Quality Gate
+# Diagrama original enviado al profesor — DevAgent Quality Gate
 
-Este diagrama reconstruye la propuesta inicial descrita en `ARQUITECTURA.md`: el usuario entrega una historia por CLI, el LLM genera los artefactos y el sistema los valida y registra. La arquitectura final está en `diagrama_arquitectura.md`.
+El archivo `diagrama_arquitectura.png` es la imagen original compartida con el profesor y se conserva sin modificar. Resume ocho pasos: entrada de historia, interfaz, orquestador, generador, validador, decisor, evidencia y entrega al usuario; también muestra guardrails y proveedores LLM.
 
-```mermaid
-flowchart LR
-    U[Usuario] --> CLI[CLI]
-    CLI --> G[LLM generador]
-    G --> A[Código + tests + documentación]
-    A --> V[Validación]
-    V --> D[Decisión]
-    D --> E[Expediente]
-    E --> H[Revisión humana]
-```
-
-La implementación final amplía este flujo con interfaz web, guardrails de entrada/salida, decisión tipada con umbral configurable y expedientes Markdown/JSON.
+La presentación incluye esta imagen original junto al flujo actualizado. La implementación actual agrega una revisión de requisitos antes de generar, descrita en `diagrama_arquitectura.md`.

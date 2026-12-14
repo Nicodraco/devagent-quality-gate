@@ -9,6 +9,7 @@
 ### Changed
 - Las operaciones aritméticas convencionales, como sumar dos números, se tratan como solicitudes suficientemente especificadas.
 - Documentación de ejecución actualizada para Ollama `qwen2.5-coder:3b`.
+- Presentación actualizada con el diagrama original exacto y el flujo actual de revisión de requisitos; sigue dentro del límite de cinco diapositivas.
 
 ## [0.1.0] - 2026-11-28
 ### Added

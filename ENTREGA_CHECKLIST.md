@@ -21,15 +21,15 @@ Revisada según la guía oficial `DSaIA-ProyectoFinal-1GS242.pdf`.
 
 ## Presentación y demo
 
-- [x] PPTX con máximo 5 diapositivas; incluye una reconstrucción del diseño inicial y la arquitectura final.
-- [ ] Confirmar que la reconstrucción coincide con el diagrama original enviado al profesor; no se encontró ese archivo exacto en las carpetas locales.
+- [x] PPTX con máximo 5 diapositivas; incluye el diagrama original exacto enviado al profesor y el flujo de implementación actual.
+- [x] Diagrama original ubicado en `docs/diagrama_arquitectura.png`, insertado sin modificar en la diapositiva 2.
 - [x] AI Development Log y artefactos requeridos incluidos.
 - [x] Demo web local probada con Ollama `qwen2.5-coder:3b`: caso aprobado y caso de requisitos incompletos en revisión manual; tests, lint y esquema correctos.
 - [ ] Ensayar para no exceder 4 minutos y probar la demo en el equipo de exposición.
 
 ## Antes de enviar
 
-- [x] Repositorio `main` sincronizado con `origin/main` hasta `984b394`.
+- [x] Cambios finales de presentación y documentación publicados en `main`.
 - [ ] Subir el ZIP y el enlace del repositorio a MS Teams, asignación “Proyecto Final”, antes del 16 de diciembre a las 5:30 PM.
 
 La guía oficial no exige los PDFs adicionales de prompts y ajustes que aparecen en algunos checklists anteriores. Las métricas estadísticas de rendimiento se retiraron de la presentación porque no había datos suficientes para respaldarlas.

@@ -2,11 +2,11 @@
 
 ## ¿Qué es el diagrama?
 
-El diagrama (`docs/diagrama_arquitectura.png`) es el **mapa visual del flujo completo** de DevAgent Quality Gate. Muestra cómo una historia de usuario se transforma en código validado y aprobado, paso a paso.
+`docs/diagrama_arquitectura.png` es el **diagrama original enviado al profesor** y se conserva como referencia histórica. La diapositiva 2 de la presentación muestra esta imagen junto al flujo actual; la arquitectura actualizada también está en `docs/diagrama_arquitectura.md`.
 
 ---
 
-## Los 8 pasos del flujo (de arriba a abajo)
+## Los 8 pasos del diagrama original
 
 | Paso | Componente | ¿Qué hace? | Conexión con el proyecto |
 |---|---|---|---|
@@ -17,9 +17,13 @@ El diagrama (`docs/diagrama_arquitectura.png`) es el **mapa visual del flujo com
 | **5** | **Agente Validador (Sandbox)** | Ejecuta los tests en un entorno aislado (subprocess + timeout) y corre lint (ruff). Verifica que el código sea válido. | `src/devagent/validator.py` + `sandbox.py`. |
 | **6** | **Agente Decisor (LLM + reglas)** | Calcula la probabilidad de aprobación (`p_aprobar`) y aplica la política por umbral (0.80 por defecto). Si tests fallan → rechazo automático. | `src/devagent/decision.py`. |
 | **7** | **Agente de Evidencia** | Genera un expediente (Markdown + JSON) con todo: input, artefactos, validación, decisión, etiquetas VISTO/INFERIDO/DESCONOCIDO. | `src/devagent/evidence.py`. |
-| **8** | **Usuario (salida)** | Recibe el código, tests, docs y el expediente. Puede aprobar/rechazar/modificar la decisión (revisión humana). | CLI `review` / Web (botones). |
+| **8** | **Usuario (salida)** | Recibe el código, tests, docs y el expediente. Puede registrar una decisión humana desde el CLI. | CLI `review`. |
 
 ---
+
+## Flujo actual de la implementación
+
+Antes de generar, la aplicación revisa si la historia define suficiente alcance. Si el usuario dice que faltan reglas o pide un producto abierto como “hazme un software entero”, se marca `REVISION_MANUAL`, se guardan preguntas en el expediente y no se genera código. Si los requisitos son suficientes, continúa el flujo del diagrama original.
 
 ## Componentes laterales (protegen el flujo principal)
 
@@ -36,7 +40,11 @@ El diagrama (`docs/diagrama_arquitectura.png`) es el **mapa visual del flujo com
 ```
 Historia de usuario (texto)
         ↓
-[Interfaz] → [Orquestador]
+[Interfaz] → [Guardrails de entrada] → [Revisor de requisitos]
+        ↓
+[Si faltan requisitos: revisión manual; sin artefacto]
+        o
+[Si son suficientes: Generador]
         ↓
 [Generador] ← usa LLM (OpenAI/Ollama)
         ↓
@@ -94,6 +102,6 @@ Es la "caja negra" del avión: registra qué entró, qué se generó, qué se va
 ### Guion sugerido (4 min)
 1. **Problema (30 s):** código de IA sin validación = deuda técnica.
 2. **Solución (45 s):** pipeline generate → validate → decide → evidence.
-3. **Arquitectura (45 s):** mostrar el PNG y recorrer los 8 pasos.
+3. **Arquitectura (45 s):** mostrar el diagrama original a la izquierda y el flujo actual a la derecha; explicar la revisión previa de requisitos.
 4. **Demo (90 s):** caso aprobado + caso rechazado.
 5. **Conclusión (30 s):** acelera sin sacrificar calidad.
