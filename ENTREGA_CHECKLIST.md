@@ -29,8 +29,7 @@ Revisada según la guía oficial `DSaIA-ProyectoFinal-1GS242.pdf`.
 
 ## Antes de enviar
 
-- [x] Repositorio `main` sincronizado con `origin/main` hasta `644db4b`.
-- [x] Cambios de revisión de requisitos publicados en `origin/main`.
+- [x] Repositorio `main` sincronizado con `origin/main` hasta `984b394`.
 - [ ] Subir el ZIP y el enlace del repositorio a MS Teams, asignación “Proyecto Final”, antes del 16 de diciembre a las 5:30 PM.
 
 La guía oficial no exige los PDFs adicionales de prompts y ajustes que aparecen en algunos checklists anteriores. Las métricas estadísticas de rendimiento se retiraron de la presentación porque no había datos suficientes para respaldarlas.
