@@ -4,6 +4,8 @@ import json
 import os
 import re
 
+from requests import RequestException
+
 from .llm_client import LLMClient
 from .models import Decision, GeneratedArtifact, ValidationResult
 
@@ -51,7 +53,16 @@ class DecisionService:
             p = float(data.get("p_aprobar", 0.5))
             p = max(0.0, min(1.0, p))
             motivo = str(data.get("motivo", "Sin motivo."))
-        except Exception as e:
+        except (
+            RequestException,
+            RuntimeError,
+            ValueError,
+            TypeError,
+            AttributeError,
+            KeyError,
+            IndexError,
+            OverflowError,
+        ) as e:
             # Fallback heurístico
             p = 0.85 if validation.lint_ok else 0.6
             motivo = f"Fallback heurístico (error LLM: {e})"

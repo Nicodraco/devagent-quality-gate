@@ -2,6 +2,8 @@
 
 ## KPIs del producto
 
+Los valores de la columna Target son objetivos propuestos para medir en pruebas futuras; no son resultados observados del MVP.
+
 | KPI | Definición | Target MVP |
 |---|---|---|
 | Tasa de éxito de tests | % artefactos con tests_pass=true en 1er intento | ≥ 70% |

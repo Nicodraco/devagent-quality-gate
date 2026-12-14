@@ -1,37 +1,33 @@
-# Checklist de Entrega — Proyecto Final
+# Checklist de entrega — Proyecto Final DSaIA
 
-## Tema (oración para enviar por Teams antes del 24 de noviembre)
+Revisada según la guía oficial `DSaIA-ProyectoFinal-1GS242.pdf`.
 
-> Plataforma SaaS que acelera el ciclo de desarrollo de software convirtiendo historias de usuario en código, pruebas unitarias y documentación, validados automáticamente (tests, lint y reglas de calidad) y revisados por un humano antes de integrarse, dirigida a equipos pequeños y medianas empresas.
+## Repositorio y desarrollo
 
-## Entregables técnicos (según laboratorios)
+- [x] Repositorio Git con ramas `main` y `dev`.
+- [x] Issues, PRs y revisiones documentados en `docs/issues/` y `docs/prs/`.
+- [x] Commits identificables por sus etiquetas de autoría humana/agente.
+- [x] Pruebas automatizadas y unitarias: `python -m pytest -q` — 9 pasan.
+- [x] Historial de cambios en `docs/changelog.md`.
 
-- [ ] Código fuente del proyecto (ZIP).
-- [ ] Prompts utilizados y respuestas (PDF).
-- [ ] Ajustes de código y errores encontrados (PDF).
-- [ ] Evidencia de sugerencias aceptadas/rechazadas (si aplica).
-- [ ] Pruebas unitarias y salida (PDF/capturas).
-- [ ] Workflow/diagrama de arquitectura (captura).
-- [ ] Caso de prioridad alta (artefacto que pasa validación).
-- [ ] Caso de prioridad baja/media (artefacto que requiere revisión).
-- [ ] Salida estructurada (JSON) con campos requeridos.
-- [ ] Configuración de umbrales (captura).
-- [ ] Resultado de caso ambiguo.
-- [ ] Resultado de intento de inyección de instrucciones.
-- [ ] Diseño del flujo híbrido final.
-- [ ] Conclusión técnica (máximo una página).
+## Artefactos requeridos
 
-## Entregables de negocio
+- [x] Modelo de datos en `Planificacion/03_MODELO_DATOS.md` y `src/devagent/models.py`.
+- [x] Diagrama de arquitectura final en `docs/diagrama_arquitectura.png`.
+- [x] README del proyecto.
+- [x] AI Development Log en `specs/ai-log.md`.
+- [x] Specs: outcome, architecture, business-rules, api, acceptance-criteria y ai-log.
 
-- [ ] PRD (PRD.md).
-- [ ] Arquitectura (ARQUITECTURA.md).
-- [ ] Plan de slices (PLAN_SLICES.md).
-- [ ] Modelo de decisión (MODELO_DECISION.md).
-- [ ] Riesgos (RIESGOS.md).
-- [ ] Modelo de negocio (BUSINESS.md).
+## Presentación y demo
 
-## Presentación
+- [x] PPTX con máximo 5 diapositivas; incluye diseño original y arquitectura final.
+- [x] AI Development Log y artefactos requeridos incluidos.
+- [x] Demo web local probada con Ollama `qwen2.5-coder:3b`: generación aprobada, tests, lint, esquema y guardrail E2E correctos.
+- [ ] Ensayar para no exceder 4 minutos y probar la demo en el equipo de exposición.
 
-- [ ] Slides con problema, solución, demo, métricas y conclusión.
-- [ ] Demo en vivo (CLI o web mínima).
-- [ ] Tiempo estimado: 10-15 minutos.
+## Antes de enviar
+
+- [ ] Publicar en `origin/main` los 4 commits ya creados y las modificaciones finales aún sin commit.
+- [ ] Subir el ZIP y el enlace del repositorio a MS Teams, asignación “Proyecto Final”, antes del 16 de diciembre a las 5:30 PM.
+
+La guía oficial no exige los PDFs adicionales de prompts y ajustes que aparecen en algunos checklists anteriores. Las métricas estadísticas de rendimiento se retiraron de la presentación porque no había datos suficientes para respaldarlas.

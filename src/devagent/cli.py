@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import argparse
-import json
-import os
 import sys
 from pathlib import Path
+
+from requests import RequestException
 
 from .decision import DecisionService
 from .evidence import EvidenceService
@@ -38,7 +38,7 @@ def cmd_generate(args: argparse.Namespace) -> int:
     gen = GeneratorService()
     try:
         artifact: GeneratedArtifact = gen.generate(historia)
-    except Exception as e:
+    except (RequestException, RuntimeError, ValueError, TypeError, KeyError, IndexError) as e:
         print(f"Error en generación: {e}")
         return 1
 

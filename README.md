@@ -70,4 +70,4 @@ Semestral/
 
 ## Estado
 
-Proyecto implementado y listo para entrega. Código, documentación y recursos están incluidos en `Semestral.zip`; repositorio: https://github.com/Nicodraco/devagent-quality-gate
+Implementación y demo local verificadas. Antes del envío, consulta `ENTREGA_CHECKLIST.md`: quedan por publicar en `origin/main` cuatro commits locales y las modificaciones finales, además de ensayar la exposición dentro del límite oficial de cuatro minutos. Repositorio: https://github.com/Nicodraco/devagent-quality-gate

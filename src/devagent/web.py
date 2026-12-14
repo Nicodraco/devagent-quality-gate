@@ -1,19 +1,17 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
+from requests import RequestException
 
 from .decision import DecisionService
 from .evidence import EvidenceService
 from .generator import GeneratorService
 from .guardrails import validate_input, validate_output
-from .models import Decision, GeneratedArtifact, ValidationResult
 from .validator import ValidatorService
-
 
 app = FastAPI(title="DevAgent Quality Gate")
 
@@ -40,7 +38,7 @@ def api_generate(req: GenerateRequest) -> JSONResponse:
     gen = GeneratorService()
     try:
         artifact = gen.generate(req.historia)
-    except Exception as e:
+    except (RequestException, RuntimeError, ValueError, TypeError, KeyError, IndexError) as e:
         raise HTTPException(status_code=500, detail=str(e))
 
     out_ok, out_errs = validate_output(artifact.codigo)

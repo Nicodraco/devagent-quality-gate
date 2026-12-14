@@ -106,8 +106,8 @@ Historia de usuario
 
 ## 5. Seguridad
 
-- Ejecutar tests en entorno aislado (subprocess con timeout, directorio temporal).
-- No ejecutar código generado directamente en el host principal.
+- Ejecutar tests y lint en un subprocess, dentro de un directorio temporal y con timeout.
+- Esta separación no es aislamiento a nivel de sistema operativo ni una frontera de seguridad para código hostil.
 - Tratar toda salida del LLM como no confiable (validación estricta).
 - No almacenar API keys en el código; usar variables de entorno.
 

@@ -1,0 +1,6 @@
+{
+  "tipo": "APROBADO",
+  "p_aprobar": 1.0,
+  "motivo": "El artefacto cumple con todos los criterios de calidad: tests pasan, lint ok, claridad del código, cobertura de casos y documentación.",
+  "origen": "IA"
+}

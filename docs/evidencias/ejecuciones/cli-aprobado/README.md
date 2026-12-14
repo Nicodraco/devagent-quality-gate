@@ -1,0 +1,1 @@
+Esta función suma dos números y devuelve el resultado.

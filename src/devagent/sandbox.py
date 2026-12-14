@@ -21,6 +21,7 @@ class SandboxRunner:
                 proc = subprocess.run(
                     [sys.executable, "-m", "pytest", "-q", "tests.py"],
                     cwd=td_path,
+                    check=False,
                     capture_output=True,
                     text=True,
                     timeout=self.timeout,
@@ -39,6 +40,7 @@ class SandboxRunner:
                 proc = subprocess.run(
                     [sys.executable, "-m", "ruff", "check", "codigo.py"],
                     cwd=td_path,
+                    check=False,
                     capture_output=True,
                     text=True,
                     timeout=self.timeout,

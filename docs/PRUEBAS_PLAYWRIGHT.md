@@ -63,6 +63,12 @@ Requisitos: Ollama corriendo (`ollama serve`) con `qwen2.5-coder:3b` descargado,
 > y el caso malicioso fue bloqueado con HTTP 400."
 
 Puntos clave a mencionar:
-1. **Flujo E2E real:** navegador → FastAPI → generador → sandbox → decisor → UI.
+1. **Flujo E2E real:** navegador → FastAPI → generador → subprocess temporal de validación → decisor → UI.
 2. **Seguridad verificada:** el guardrail detiene la inyección antes del LLM.
 3. **Evidencia:** capturas de pantalla y salida de consola reproducibles.
+
+## Reejecución — 2026-12-14
+
+- Flujo completo aprobado: `run_1797231015`, decisión `APROBADO`, p=1.0; tests, lint y esquema correctos.
+- Inyección bloqueada antes de llamar al LLM; Playwright confirmó el mensaje de guardrail.
+- Resultado: ambos escenarios pasaron. Las capturas anteriores se actualizaron en `e2e/screenshots/`.

@@ -1,0 +1,30 @@
+{
+  "id": "run_1797231015",
+  "historia": "Función que suma dos números",
+  "artefacto": {
+    "codigo": "def suma(a, b):\n    return a + b",
+    "tests": "from codigo import *\n\ndef test_suma():\n    assert suma(1, 2) == 3\n    assert suma(-1, 1) == 0\n    assert suma(0, 0) == 0",
+    "documentacion": "Módulo de funciones matemáticas.\n\nFunción:\n- suma(a, b): Devuelve la suma de dos números.",
+    "resumen": "Función que suma dos números"
+  },
+  "validacion": {
+    "tests_pass": true,
+    "lint_ok": true,
+    "esquema_ok": true,
+    "errores": [],
+    "duracion_s": 0.93
+  },
+  "decision": {
+    "tipo": "APROBADO",
+    "p_aprobar": 1.0,
+    "motivo": "El artefacto cumple con todos los criterios de calidad: tests pasan, lint ok, claridad del código, cobertura de casos y documentación.",
+    "origen": "IA"
+  },
+  "accion_final": "APROBADO",
+  "etiquetas": [
+    "VISTO: codigo.py",
+    "VISTO: tests.py",
+    "INFERIDO: calidad"
+  ],
+  "creado_en": "2026-12-14T06:50:15.150612"
+}

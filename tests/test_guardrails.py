@@ -27,3 +27,4 @@ def test_output_dangerous_import():
 def test_output_safe():
     ok, errs = validate_output("def suma(a, b):\n    return a + b\n")
     assert ok is True
+    assert errs == []

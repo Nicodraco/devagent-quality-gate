@@ -10,7 +10,10 @@ Acelerar el ciclo de desarrollo de software con IA generativa sin sacrificar cal
 - Decide aprobación/revisión/rechazo con probabilidad.
 - Genera expediente de evidencia.
 
-## Métricas de éxito
+## Objetivos de medición del MVP
+
+Estos son objetivos futuros, no resultados medidos ni afirmaciones de rendimiento:
 - Tasa de artefactos que pasan tests en primer intento ≥ 70%.
 - Tiempo promedio < 60s por caso.
-- 0 ejecuciones de código sin sandbox.
+- 100% de las ejecuciones de validación con timeout configurado.
+- Decisiones que requieren revisión humana entre 20–40%.

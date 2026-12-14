@@ -73,7 +73,7 @@ Semestral/
 
 ## 6. Estado actual
 
-**Fase:** PROYECTO COMPLETO — Listo para entrega.
+**Fase:** Implementación y demo local verificadas. Antes de enviar quedan publicar los cambios actuales en GitHub, ensayar los 4 minutos y subir los archivos a Teams.
 
 **Completado:**
 - Idea y alcance definidos.
@@ -94,12 +94,16 @@ Semestral/
 - Guardrails de entrada y salida.
 - Interfaz web (FastAPI + HTML) para demo.
 - Tests unitarios (9 pasan).
-- Presentación (PPTX agregado por el usuario).
+- Demo local con Ollama: generación aprobada con tests, lint y esquema correctos (`docs/evidencias/ejecuciones/cli-aprobado/`).
+- Pruebas Playwright web: generación aprobada y guardrail E2E aprobado (`docs/evidencias/ejecuciones/web-aprobado/`).
+- Guardrail de inyección verificado: la CLI rechaza la entrada antes de llamar al LLM.
+- Presentación PPTX ajustada a 5 diapositivas, con diseño inicial y arquitectura final, guion de 4 minutos y datos verificables.
+- Checklist contrastado con la guía oficial; métricas no comprobadas retiradas de las diapositivas.
 - Repositorio GitHub público con `main`, `dev` y `v0.1.0`; issues #1–#3 cerrados y PR #4–#5 mergeados.
 - Specs completas (outcome, architecture, business-rules, api, acceptance-criteria, ai-log).
 - Multiagentes y roles documentados.
 - Deployment y feedback documentados.
-- Empaquetado (Semestral.zip).
+- ZIP de entrega limpio y organizado, sin ZIP anidado ni cachés (`Semestral_Entrega.zip`, junto a la carpeta `Semestral`).
 
 **Pendiente (manual):**
 - Enviar proyecto en MS Teams "Proyecto Final" antes del 16/12 5:30 PM.
@@ -108,8 +112,9 @@ Semestral/
 
 ## 7. Próximos pasos
 
-1. Subir `Semestral.zip` y el enlace del repositorio a MS Teams "Proyecto Final" antes del 16/12 5:30 PM.
-2. Preparar la demo en vivo con Ollama local y la presentación final.
+1. Publicar en GitHub los commits locales y cambios finales, verificando `origin/main`.
+2. Ensayar el guion para no superar cuatro minutos y probar la interfaz en el equipo de exposición.
+3. Subir `Semestral_Entrega.zip` y el enlace del repositorio a MS Teams "Proyecto Final" antes del 16/12 5:30 PM.
 
 ## 8. Reglas para la IA
 
@@ -125,6 +130,7 @@ Semestral/
 - 2026-11-24: Implementado Slice 1 con LLMClient soportando OpenAI y Ollama; generador devuelve JSON validado con Pydantic.
 - 2026-11-28: Inicializado repositorio Git con commits identificables (humano/agente), issues y PRs documentados.
 - 2026-11-28: Agregados specs (outcome, architecture, business-rules, api, acceptance-criteria, ai-log) y docs (agents, deployment, feedback, changelog).
+- 2026-12-14: Se verificó generación local y guardrail; se actualizaron las diapositivas para separar diseño inicial/final y usar solo cifras comprobables.
 
 ## 10. Referencias clave
 

@@ -1,0 +1,6 @@
+{
+  "codigo": "def suma(a, b):\n    return a + b",
+  "tests": "from codigo import *\n\ndef test_suma():\n    assert suma(1, 2) == 3\n    assert suma(-1, 1) == 0\n    assert suma(0, 0) == 0",
+  "documentacion": "Módulo de funciones matemáticas.\n\nFunción:\n- suma(a, b): Devuelve la suma de dos números.",
+  "resumen": "Función que suma dos números"
+}

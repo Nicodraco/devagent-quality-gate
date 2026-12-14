@@ -19,7 +19,7 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [x] `DecisionService` (probabilidad + política)
 - [x] Umbrales configurables
 - [x] Fallback local (Ollama) — LLMClient
-- [ ] Tabla de 5+ casos con decisión y acción
+- [ ] Tabla de 5+ casos con decisión y acción (extra de laboratorio; no exigida en la guía oficial del proyecto final)
 
 ## Sprint 4 — Evidencia y CLI
 - [x] `EvidenceService` (expediente Markdown/JSON)
@@ -36,7 +36,7 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [x] Documentación final (README, PRD, etc.)
 - [x] Presentación (PPTX agregado por el usuario)
 - [x] Interfaz web (FastAPI + HTML) para demo
-- [x] Empaquetado (ZIP) — Semestral.zip
+- [x] Empaquetado limpio y organizado — Semestral_Entrega.zip
 - [x] Repositorio GitHub público con `main`, `dev` y `v0.1.0`
 - [x] Issues #1–#3 creados y cerrados en GitHub
 - [x] PR #4–#5 creados y mergeados en `main`
@@ -45,8 +45,8 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 ## Tareas transversales
 - [x] Mantener `CONTEXTO_IA.md` actualizado al final de cada sesión
 - [x] Actualizar `TODO.md` al completar cada tarea
-- [ ] Registrar prompts y respuestas (PDF)
-- [ ] Guardar evidencias (capturas/logs)
+- [ ] Registrar prompts y respuestas (PDF; extra de laboratorio, no exigido en la guía oficial)
+- [x] Guardar evidencias (capturas E2E y expedientes de ejecuciones)
 
 ## Git y trazabilidad (según PDF)
 - [x] Repositorio GitHub: https://github.com/Nicodraco/devagent-quality-gate
@@ -60,3 +60,8 @@ Orden recomendado (slices verticales). Marcar [x] al completar.
 - [x] README
 - [x] AI Development Log (specs/ai-log.md)
 - [x] Specs (outcome, architecture, business-rules, api, acceptance-criteria, ai-log)
+
+## Pendientes antes de entregar
+- [ ] Publicar los commits/cambios locales en `origin/main`.
+- [ ] Ensayar la presentación en un máximo de 4 minutos.
+- [ ] Subir `Semestral_Entrega.zip` y el enlace del repositorio a MS Teams antes del 16/12 a las 5:30 PM.

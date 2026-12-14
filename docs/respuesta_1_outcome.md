@@ -18,7 +18,8 @@ El usuario (desarrollador o equipo pequeño) necesita **acelerar la producción 
 
 ## Métricas de éxito
 
+Son objetivos futuros, no resultados medidos del MVP:
 - Tasa de artefactos que pasan tests en primer intento ≥ 70%.
 - Tiempo promedio por caso < 60s.
-- 0 ejecuciones de código fuera de sandbox.
+- 100% de las ejecuciones de validación con timeout configurado.
 - % de decisiones que requieren revisión humana entre 20-40%.

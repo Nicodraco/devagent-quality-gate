@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from devagent.models import GeneratedArtifact, Decision, ValidationResult
+from devagent.models import Decision, GeneratedArtifact, ValidationResult
 
 
 def test_generated_artifact_valid():
